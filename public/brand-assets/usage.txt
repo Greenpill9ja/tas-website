@@ -1,0 +1,75 @@
+TECH & SUN — PARTNER BRAND KIT
+Version 3 • November 2026
+https://techandsun.com/brand
+
+ABOUT TECH & SUN
+Tech & Sun (TAS) builds solar-powered community hubs in Nigeria. The hubs
+give students, creatives and builders access to electricity, internet and
+shared spaces to learn, work and build.
+
+Use “Tech & Sun” on first mention and “TAS” after that. If a grant,
+contract or other formal document requires the registered name, the TAS
+website lists it as Technology and Solar Support Foundation.
+
+THE MARK
+The yellow sun points to solar power. Repeating angled and horizontal
+lines recall the rows of a solar array. The open ring brings these
+elements together, and the named version sets the TAS initials inside.
+
+CHOOSE A LOGO
+logos/tas-logo-green.png — Existing green logo for light backgrounds,
+slides and partner directories. 876 × 879 pixels.
+logos/tas-logo-light.svg — Existing light vector logo for dark,
+uncluttered backgrounds. Resizes without loss of detail.
+logos/tas-logo-with-name.svg — Original colour logo with TAS inside
+the mark.
+logos/tas-logo-with-name-black.svg and tas-logo-with-name-white.svg —
+Single-colour versions of the logo with TAS inside.
+logos/tas-symbol-black.svg and tas-symbol-white.svg — Single-colour
+versions of the standalone symbol.
+
+Use black on light backgrounds and white on dark backgrounds.
+Both monochrome sets have transparent backgrounds.
+
+Keep the original proportions and colours. Leave clear space around the
+mark. Do not stretch, crop, rotate or redraw it. Use the logo rather
+than a hub illustration to identify the organisation.
+
+WORKING WITH TAS
+Keep the organisations’ marks distinct and legible in co-branded work.
+Send your draft to your TAS contact before release. Do not imply a
+partnership, sponsorship or endorsement that TAS has not confirmed.
+Contact: https://techandsun.com/about#contact
+
+COLOUR AND TYPE
+Growth      #2F7326  TAS green     Primary — community and skills taking root.
+Energy      #FFD700  Solar yellow  Secondary — sunlight and solar power.
+Technology  #2446A8  Deep blue     Accent — connectivity and digital tools.
+Vibrant     #E5F1FF  Pale blue     Accent — bright backgrounds and breathing room.
+
+Space Grotesk for headings. Inter for body text.
+Use solar yellow as an accent rather than small text on white.
+
+ILLUSTRATIONS
+Original hub icons (illustrations/original/, PNG)
+- Wi-Fi: internet access and connectivity.
+- Battery: stored energy for when generation or grid supply drops.
+- Solar panel: generating electricity from sunlight.
+- Staking node: a node in a digital network.
+- Point of sale: in-person payments and transactions.
+- Hub infrastructure: the physical site where services come together.
+
+Impact illustrations (illustrations/, SVG)
+- Solar-backed power: dependable electricity for hub users.
+- Community access: a shared space and resources open to the community.
+- Builder network: people connecting, sharing skills, and building.
+- Approved work: activities or work that have been reviewed and approved.
+- Hub development: setting up or improving a physical hub.
+- Learning and community: workshops, peer learning, and shared practice.
+- Partnerships: work TAS does together with other organisations.
+
+Use these assets to support the relevant story, not to represent another
+organisation or make claims about an activity or its approval.
+
+This pack contains TAS identity assets only. It does not include partner
+logos, participant media, internal working files or operational documents.

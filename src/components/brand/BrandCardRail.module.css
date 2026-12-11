@@ -1,0 +1,46 @@
+.track {
+    display: flex;
+    align-items: stretch;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    padding-block: 0.25rem;
+}
+
+.track > li {
+    flex: 0 0 84%;
+    min-inline-size: 0;
+    scroll-snap-align: start;
+}
+
+.expanded {
+    display: grid;
+    overflow: visible;
+    scroll-snap-type: none;
+    padding-block: 0;
+}
+
+.controls {
+    display: flex;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .track:not(.expanded) {
+        scroll-behavior: smooth;
+    }
+}
+
+@media (min-width: 48rem) {
+    .track {
+        display: grid;
+        overflow: visible;
+        scroll-snap-type: none;
+        padding-block: 0;
+    }
+
+    .controls {
+        display: none;
+    }
+}

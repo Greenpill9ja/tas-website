@@ -13,7 +13,7 @@ const links = [
     { href: "/about", label: "About" },
 ];
 
-export default function SiteHeader() {
+export default function SiteHeader({ contactHref = "#contact" }: { contactHref?: string }) {
     const pathname = usePathname();
     const visibleLinks = links.filter(link => link.href !== "/" || pathname !== "/");
     const drawer = useRef<HTMLDialogElement>(null);
@@ -74,7 +74,7 @@ export default function SiteHeader() {
             </div>
             {navigation(true)}
             <div className="mt-8 border-t border-primary/15 pt-6">{socials}</div>
-            <a href="#contact" onClick={closeDrawer} className={buttonStyles({ className: "mt-8 w-full" })}>Partner with TAS</a>
+            <Link href={contactHref} onClick={closeDrawer} className={buttonStyles({ className: "mt-8 w-full" })}>Partner with TAS</Link>
         </dialog>
     </header>;
 }
