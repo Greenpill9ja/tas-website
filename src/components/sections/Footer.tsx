@@ -16,7 +16,11 @@ type TeamMember = {
     linkedin?: string;
 };
 
-export default function Footer({ showMemorial = true, showTeam = true }: { showMemorial?: boolean; showTeam?: boolean }) {
+export default function Footer({ showMemorial = true, showTeam = true, showContact = true }: {
+    showMemorial?: boolean;
+    showTeam?: boolean;
+    showContact?: boolean;
+}) {
     const [formState, formAction, isPending] = useActionState(
         async (_prev: { success?: boolean; error?: string } | null, formData: FormData) => {
             return submitContactForm(formData);
@@ -76,7 +80,7 @@ export default function Footer({ showMemorial = true, showTeam = true }: { showM
     ];
 
     return (
-        <footer className="relative overflow-hidden border-t border-dark/10 bg-vibrant pb-8 pt-24">
+        <footer className={`relative overflow-hidden border-t border-dark/10 bg-vibrant pb-8 ${showTeam || showMemorial || showContact ? "pt-24" : "pt-2"}`}>
             <div className="mx-auto flex w-full max-w-6xl flex-col items-center px-4 text-center">
                 {showTeam && <section className="mb-16 w-full" aria-labelledby="team-heading">
                     <h2 id="team-heading" className="mb-12 font-heading text-4xl font-bold text-dark md:text-5xl">
@@ -174,7 +178,7 @@ export default function Footer({ showMemorial = true, showTeam = true }: { showM
                     </div>
                 </section>}
 
-                <section
+                {showContact && <section
                     id="contact"
                     className="mb-24 w-full max-w-2xl scroll-mt-24"
                 >
@@ -246,35 +250,36 @@ export default function Footer({ showMemorial = true, showTeam = true }: { showM
                             </div>
                         </form>
                     )}
-                </section>
+                </section>}
 
-                <div className="mt-8 flex w-full flex-col items-center justify-between gap-4 border-t border-dark/10 pt-8 md:flex-row">
+                <div className="mt-8 flex w-full flex-col items-center justify-between gap-6 border-t border-dark/10 pt-8 md:flex-row md:items-start">
                     <div className="flex flex-col items-center gap-3 text-center md:flex-row md:text-left">
                         <Image src="/Tas Logo-green.png" alt="TAS Logo" width={40} height={40} className="h-10 w-10 rounded-full" />
                         <div className="text-center md:text-left">
-    <p className="font-body text-sm font-medium text-dark/50">
-        Tech and Sun © 2026.
-    </p>
-    <p className="mt-1 font-body text-xs leading-relaxed text-dark/45">
-        Technology and Solar Support Foundation · <br />Incorporated Trustee · CAC IT No. 9929336
-    </p>
-    
-</div>
+                            <p className="font-body text-sm font-medium text-dark/50">Tech and Sun © 2026.</p>
+                            <p className="mt-1 font-body text-xs leading-relaxed text-dark/45">
+                                Technology and Solar Support Foundation · <br />Incorporated Trustee · CAC IT No. 9929336
+                            </p>
+                        </div>
                     </div>
-                    <div className="flex flex-wrap items-center justify-center gap-4">
+                    <nav aria-label="Footer resources" className="flex flex-col items-center md:items-start">
+                        <p className="font-heading text-sm font-bold text-dark">Resources</p>
                         <Link href="/brand" className="inline-flex min-h-11 items-center rounded-sm font-body text-sm font-bold text-primary underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">Brand kit</Link>
-                        <a href="https://x.com/techandsunhubs" target="_blank" rel="noopener noreferrer" className="text-dark/40 transition-colors hover:text-primary" aria-label="Twitter">
-                            <Twitter className="h-7 w-7" />
-                        </a>
-
-                        <a href="https://www.linkedin.com/company/tech-and-sun/" target="_blank" rel="noopener noreferrer" className="text-dark/40 transition-colors hover:text-primary" aria-label="LinkedIn">
-                            <Linkedin className="h-7 w-7" />
-                        </a>
-                        <a href="https://www.youtube.com/@TechandSunHubs" target="_blank" rel="noopener noreferrer" className="text-dark/40 transition-colors hover:text-primary" aria-label="YouTube">
-                            <Youtube className="h-7 w-7" />
-                        </a>
-                    </div>
-                    
+                    </nav>
+                    <nav aria-label="TAS social media">
+                        <p className="font-heading text-sm font-bold text-dark md:text-left">Follow TAS</p>
+                        <div className="flex items-center justify-center gap-1">
+                            <a href="https://x.com/techandsunhubs" target="_blank" rel="noopener noreferrer" className="grid min-h-11 min-w-11 place-items-center rounded-full text-dark/70 transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-primary" aria-label="Tech and Sun on X">
+                                <Twitter className="h-6 w-6" aria-hidden="true" />
+                            </a>
+                            <a href="https://www.linkedin.com/company/tech-and-sun/" target="_blank" rel="noopener noreferrer" className="grid min-h-11 min-w-11 place-items-center rounded-full text-dark/70 transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-primary" aria-label="Tech and Sun on LinkedIn">
+                                <Linkedin className="h-6 w-6" aria-hidden="true" />
+                            </a>
+                            <a href="https://www.youtube.com/@TechandSunHubs" target="_blank" rel="noopener noreferrer" className="grid min-h-11 min-w-11 place-items-center rounded-full text-dark/70 transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-primary" aria-label="Tech and Sun on YouTube">
+                                <Youtube className="h-6 w-6" aria-hidden="true" />
+                            </a>
+                        </div>
+                    </nav>
                 </div>
             </div>
         </footer>

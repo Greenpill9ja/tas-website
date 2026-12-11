@@ -5,6 +5,7 @@ const railLabels = [
     "Colour palette",
     "Original hub icons",
     "Impact illustrations",
+    "Component example cards",
     "Colour logo files",
     "Monochrome logo files",
 ];
@@ -12,7 +13,7 @@ const railLabels = [
 test.describe("mobile swipe without JavaScript", () => {
     test.use({ javaScriptEnabled: false });
 
-    test("all six rails start in a horizontal row with the next card peeking", async ({ page }) => {
+    test("all brand rails start in a horizontal row with the next card peeking", async ({ page }) => {
         await page.setViewportSize({ width: 375, height: 812 });
         await page.goto("/brand");
 
@@ -35,6 +36,43 @@ test.describe("mobile swipe without JavaScript", () => {
         }
         expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
     });
+});
+
+test("brand page links to the shared component examples and editing guide", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto("/brand");
+
+    const nav = page.getByRole("navigation", { name: "On this page" });
+    await nav.getByRole("link", { name: "Components", exact: true }).click();
+    await expect(page).toHaveURL(/#components$/);
+    const reference = page.getByRole("region", { name: "How we build TAS pages." });
+    await expect(reference.getByRole("link", { name: "Contact the team" })).toHaveAttribute("href", "/about#contact");
+    await expect(reference.getByRole("link", { name: "See hub activities" })).toHaveAttribute("href", "/#activities");
+    await expect(reference.getByRole("link", { name: "Explore the TAS icons" })).toHaveAttribute("href", "#illustrations");
+    await expect(reference.getByRole("heading", { name: "Content editing guide" })).toBeVisible();
+    const track = reference.getByRole("list", { name: "Component example cards", exact: true });
+    await expect(track).toHaveCSS("display", "grid");
+    await expect(track.getByRole("listitem")).toHaveCount(3);
+    await expect(reference.getByRole("group", { name: "Component example cards controls" })).toBeHidden();
+});
+
+test("component examples can switch between swipe and view-all on mobile", async ({ page }) => {
+    await page.setViewportSize({ width: 440, height: 844 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/brand#components");
+
+    const track = page.getByRole("list", { name: "Component example cards", exact: true });
+    const controls = page.getByRole("group", { name: "Component example cards controls", exact: true });
+    await expect(track).toHaveCSS("display", "flex");
+    await controls.getByRole("button", { name: /next card/i }).click();
+    await expect.poll(() => track.evaluate(list => list.scrollLeft)).toBeGreaterThan(0);
+    await controls.getByRole("button", { name: "View all", exact: true }).click();
+    await expect(track).toHaveCSS("display", "grid");
+    const lastCard = track.getByRole("heading", { name: "Builders" });
+    await lastCard.scrollIntoViewIfNeeded();
+    await expect(lastCard).toBeInViewport();
+    await controls.getByRole("button", { name: "Back to swipe view" }).click();
+    await expect(track).toHaveCSS("display", "flex");
 });
 
 test("mobile brand cards can be browsed or expanded without widening the page", async ({ page }) => {
