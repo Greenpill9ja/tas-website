@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import BrandCardRail from "@/components/brand/BrandCardRail";
+import ComponentReference from "@/components/brand/ComponentReference";
 import Footer from "@/components/sections/Footer";
 import { buttonStyles } from "@/components/ui/button-styles";
 
@@ -91,7 +92,7 @@ function IllustrationGrid({ assets, id, label }: { assets: Illustration[]; id: s
 export default function BrandPage() {
     return <>
         <a href="#brand-content" className="fixed left-4 top-4 z-50 -translate-y-24 rounded-full bg-dark px-5 py-3 text-sm font-bold text-white focus:translate-y-0">Skip to content</a>
-        <SiteHeader />
+        <SiteHeader contactHref="/about#contact" />
         <main id="brand-content" tabIndex={-1} className="bg-white text-dark outline-none">
             <section aria-labelledby="brand-title" className="bg-primary text-white">
                 <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 pb-12 pt-32 md:px-8 lg:grid-cols-2 lg:gap-16 lg:pb-16 lg:pt-40">
@@ -114,6 +115,7 @@ export default function BrandPage() {
                     <a className={textLink} href="#palette">Colours</a>
                     <a className={textLink} href="#typography">Typography</a>
                     <a className={textLink} href="#illustrations">Icons</a>
+                    <a className={textLink} href="#components">Components</a>
                     <a className={textLink} href="#brand-kit">Brand kit</a>
                 </nav>
             </div>
@@ -182,6 +184,8 @@ export default function BrandPage() {
                 <IllustrationGrid assets={impactIllustrations} id="impact-icon-cards" label="Impact illustrations" />
             </section>
 
+            <ComponentReference />
+
             <section id="brand-kit" aria-labelledby="kit-title" className="scroll-mt-28 bg-dark text-white">
                 <div className="mx-auto grid max-w-6xl items-end gap-6 px-5 py-12 md:grid-cols-2 md:px-8 md:py-16">
                     <div>
@@ -247,6 +251,6 @@ export default function BrandPage() {
             </section>
 
         </main>
-        <Footer showMemorial={false} showTeam={false} />
+        <Footer showMemorial={false} showTeam={false} showContact={false} />
     </>;
 }
