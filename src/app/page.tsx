@@ -7,6 +7,7 @@ import Roadmap from "@/components/sections/Roadmap";
 import Footer from "@/components/sections/Footer";
 import ImpactPreview from "@/components/sections/ImpactPreview";
 import SiteHeader from "@/components/SiteHeader";
+import SupportTAS from "@/components/sections/SupportTAS";
 
 export default function Home() {
   return (
@@ -21,6 +22,7 @@ export default function Home() {
       <ImpactPreview />
       <TheStack />
       <Roadmap />
+      <SupportTAS />
     </main>
     <Footer />
     </>
