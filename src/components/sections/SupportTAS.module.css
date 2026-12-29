@@ -1,0 +1,79 @@
+.glassFrame {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: clamp(1.5rem, 3%, 2.5rem);
+    inline-size: 100%;
+    padding: clamp(1.25rem, 5%, 4rem);
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--color-primary) 16%, white);
+    border-radius: var(--radius-callout);
+    background: linear-gradient(
+        115deg,
+        color-mix(in srgb, white 82%, var(--color-vibrant)),
+        color-mix(in srgb, var(--color-vibrant) 46%, transparent)
+    );
+    backdrop-filter: blur(14px);
+}
+
+.donate {
+    padding-inline: clamp(1.125rem, 4%, 2rem);
+}
+
+.watermark {
+    position: absolute;
+    inset-inline-end: -4rem;
+    inset-block-end: -4rem;
+    inline-size: clamp(15rem, 40%, 22rem);
+    aspect-ratio: 1;
+    transform-origin: right center;
+    pointer-events: none;
+    mask-image: linear-gradient(to left, black 46%, transparent 96%);
+    filter: blur(6px);
+    opacity: 0.24;
+}
+
+@media (min-width: 48rem) {
+    .glassFrame {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .watermark {
+        inset-inline-end: -3rem;
+        inset-block-end: auto;
+        inset-block-start: 50%;
+        translate: 0 -50%;
+    }
+}
+
+.glassFrame:focus-within .watermark {
+    filter: blur(22px);
+    opacity: 0.42;
+}
+
+@media (hover: hover) {
+    .glassFrame:hover .watermark {
+        filter: blur(22px);
+        opacity: 0.42;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .watermark {
+        transition: filter 240ms ease-out, opacity 240ms ease-out, scale 240ms ease-out;
+    }
+
+    .glassFrame:focus-within .watermark {
+        scale: 1.13;
+    }
+
+    @media (hover: hover) {
+        .glassFrame:hover .watermark {
+            scale: 1.13;
+        }
+    }
+}
