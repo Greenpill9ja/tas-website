@@ -44,19 +44,24 @@ for (const route of ["/", "/about", "/impact"]) {
 
 test("Impact shows real evidence sections without preview controls", async ({ page }) => {
     await page.goto("/impact");
-    await expect(page.getByRole("heading", { name: "Local infrastructure. Shared possibilities.", exact: true })).toBeVisible();
-    await expect(page.getByTestId("impact-overview")).toBeVisible();
+    // React may stage streamed sections outside the live main landmark.
+    const impact = page.locator("main#impact-content");
+    const overview = impact.getByTestId("impact-overview");
+    const hubSelector = overview.getByRole("combobox", { name: "View impact for" });
+    await expect(impact.getByRole("heading", { name: "Local infrastructure. Shared possibilities.", exact: true })).toBeVisible();
+    await expect(overview).toBeVisible();
+    await expect(hubSelector).toBeVisible();
     await expect(page.getByRole("button", { name: /preview|samples/i })).toHaveCount(0);
     await expect(page.getByRole("region", { name: "In loving memory of Izzy" })).toHaveCount(0);
-    await page.getByLabel("View impact for").selectOption("awka");
-    await expect(page.getByTestId("impact-construction")).toBeAttached();
-    await expect(page.getByTestId("impact-community")).toBeAttached();
-    const records = page.getByTestId("impact-record");
+    await hubSelector.selectOption("awka");
+    await expect(impact.getByTestId("impact-construction")).toBeAttached();
+    await expect(impact.getByTestId("impact-community")).toBeAttached();
+    const records = impact.getByTestId("impact-record");
     if (await records.count()) {
         await records.first().getByRole("button", { name: /View impact details for/ }).click();
-        await expect(page.getByRole("dialog").getByRole("link", { name: "Read the original attestation" })).toHaveAttribute("href", /^https:\/\/arbitrum\.easscan\.org\/attestation\/view\/0x/);
+        await expect(impact.getByRole("dialog").getByRole("link", { name: "Read the original attestation" })).toHaveAttribute("href", /^https:\/\/arbitrum\.easscan\.org\/attestation\/view\/0x/);
     } else {
-        await expect(page.getByTestId("impact-scope")).toBeVisible();
+        await expect(impact.getByTestId("impact-scope")).toBeVisible();
     }
 });
 
@@ -66,15 +71,16 @@ test("Impact image selection carries between the card, desktop modal and mobile 
     const card = page.getByTestId("impact-record").filter({ has: page.getByRole("heading", { name: "A place to start", exact: true }) });
     const trigger = card.getByRole("button", { name: "View impact details for A place to start" });
     const dialog = page.getByRole("dialog", { name: "A place to start" });
+    const secondImageUrl = new URL("/album/01-container-ground.jpeg", page.url()).href;
 
     await card.getByRole("button", { name: "Next image" }).click();
     await expect(card.getByText("Image 2 of 2", { exact: true })).toBeVisible();
-    await expect(card.getByRole("img")).toHaveAttribute("src", "/album/01-container-ground.jpeg");
+    await expect(card.getByRole("img")).toHaveJSProperty("src", secondImageUrl);
     await expect(dialog).not.toBeVisible();
 
     await trigger.click();
     await expect(dialog.getByText("Image 2 of 2", { exact: true })).toBeVisible();
-    await expect(dialog.getByRole("link", { name: "Open original image" })).toHaveAttribute("href", "/album/01-container-ground.jpeg");
+    await expect(dialog.getByRole("link", { name: "Open original image" })).toHaveJSProperty("href", secondImageUrl);
     const desktopBounds = await dialog.boundingBox();
     expect(desktopBounds?.x).toBeGreaterThan(0);
     expect(desktopBounds?.y).toBeGreaterThan(0);
