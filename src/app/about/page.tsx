@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, House, Sun, Wifi } from "lucide-react";
+import { ArrowUpRight, House, Sun, Wifi, type LucideIcon } from "lucide-react";
 import Footer from "@/components/sections/Footer";
 import AboutHeroCarousel from "@/components/about/AboutHeroCarousel";
 import SiteHeader from "@/components/SiteHeader";
 import AudienceCard, { audienceCardExamples } from "@/components/ui/AudienceCard";
 import { buttonStyles } from "@/components/ui/button-styles";
+import { aboutPage, type metricIcons, type serviceIcons } from "@/lib/content/about";
 
 export const metadata: Metadata = {
     title: "About Tech & Sun (TAS)",
@@ -19,32 +20,23 @@ export const metadata: Metadata = {
     },
 };
 
-const services = [
-    { icon: Sun, title: "Reliable electricity", body: "Solar generation and battery storage keep work moving." },
-    { icon: Wifi, title: "Fast internet", body: "Starlink connectivity for learning, collaboration and shipping." },
-    { icon: House, title: "A place to build", body: "Welcoming space for focused work, workshops and community." },
-    { icon: ArrowUpRight, title: "Builder pathways", body: "Events, networks and tools that turn access into opportunity." },
-];
+const { intro, why, services, growth, education } = aboutPage;
 
-const impactMetrics = [
-    { value: "24/7", label: "solar-backed power", icon: "/icons/about-solar-backed-power-final.svg" },
-    { value: "FREE", label: "access for community", icon: "/icons/about-community-access-final.svg" },
-    { value: "2", label: "hub locations", icon: "/icons/hub-development.svg" },
-    { value: "1", label: "shared builder network", icon: "/icons/partnerships.svg" },
-];
+const metricIconPaths: Record<(typeof metricIcons)[number], string> = {
+    "solar-power": "/icons/about-solar-backed-power-final.svg",
+    "community-access": "/icons/about-community-access-final.svg",
+    hub: "/icons/hub-development.svg",
+    network: "/icons/partnerships.svg",
+};
 
-const growthSteps = [
-    { number: "01", title: "Learn", body: "Learn what students, creatives and builders need from a shared space. Work with trusted local stewards to shape the hub around those priorities." },
-    { number: "02", title: "Build", body: "Build the essential infrastructure: solar power, battery storage, internet and a functional workspace. Local partners help turn the plan into a dependable place." },
-    { number: "03", title: "Activate", body: "Activate the hub through open access, learning sessions and community programming. Support helps participants use the infrastructure with confidence." },
-    { number: "04", title: "Grow", body: "Grow by learning from how the hub is used and strengthening local partnerships. Each lesson improves the model for future communities." },
-];
+const serviceIconComponents: Record<(typeof serviceIcons)[number], LucideIcon> = {
+    electricity: Sun,
+    internet: Wifi,
+    place: House,
+    pathways: ArrowUpRight,
+};
 
-const education = [
-    { number: "01", title: "Digital skills & workshops", body: "Practical sessions help participants use digital tools, explore emerging technologies and build skills they can apply beyond the hub." },
-    { number: "02", title: "Peer learning & mentorship", body: "Community-led learning creates room to ask questions, share experience and receive support from peers and experienced builders." },
-    { number: "03", title: "Builder pathways", body: "Technical onboarding and project support connect learners to open-source communities, collaborators and opportunities to contribute." },
-];
+const position = (index: number) => String(index + 1).padStart(2, "0");
 
 export default function AboutPage() {
     return (
@@ -57,16 +49,16 @@ export default function AboutPage() {
                 <section className="bg-gradient-to-b from-tas-sky to-vibrant px-4 pb-20 pt-32 md:pb-24 md:pt-36">
                     <div className="mx-auto grid w-full max-w-6xl gap-12 lg:grid-cols-[1.05fr_1fr] lg:items-center">
                         <div className="min-w-0">
-                            <h1 className="max-w-2xl font-heading text-5xl font-black leading-tight sm:text-6xl">About Tech &amp; Sun</h1>
-                            <p className="mt-7 max-w-2xl font-body text-lg leading-relaxed text-dark/75 md:text-xl">Tech &amp; Sun is a community infrastructure initiative building dependable, solar-powered hubs across Nigeria. Our hubs give students, creatives, builders and local communities free access to electricity, internet and shared space to learn, work and grow.</p>
+                            <h1 className="max-w-2xl font-heading text-5xl font-black leading-tight sm:text-6xl">{intro.title}</h1>
+                            <p className="mt-7 max-w-2xl font-body text-lg leading-relaxed text-dark/75 md:text-xl">{intro.body}</p>
                         </div>
                         <AboutHeroCarousel />
                     </div>
                 </section>
 
-                <section className="px-4 py-20 md:py-28" aria-labelledby="why-title"><div className="mx-auto w-full max-w-6xl"><div className="grid gap-8 lg:grid-cols-2 lg:items-end"><div><p className="font-body text-xs font-black uppercase tracking-widest text-primary">Why we exist</p><h2 id="why-title" className="mt-4 font-heading text-4xl font-bold md:text-6xl">Why TAS exists</h2></div><p className="max-w-xl font-body text-lg leading-relaxed text-dark/70">Across Nigeria, unreliable electricity and costly connectivity interrupt learning, limit creative work and make it harder to build. TAS closes that gap with locally rooted infrastructure people can count on.</p></div><dl className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{impactMetrics.map(({ value, label, icon }) => <div key={label} className="relative overflow-hidden rounded-3xl bg-vibrant p-7"><Image src={icon} alt="" width={64} height={64} aria-hidden="true" className="absolute right-6 top-4 object-contain" /><dd className="pr-16 font-heading text-4xl font-black text-primary">{value}</dd><dt className="mt-5 font-body text-base font-semibold text-dark/70">{label}</dt></div>)}</dl></div></section>
+                <section className="px-4 py-20 md:py-28" aria-labelledby="why-title"><div className="mx-auto w-full max-w-6xl"><div className="grid gap-8 lg:grid-cols-2 lg:items-end"><div><p className="font-body text-xs font-black uppercase tracking-widest text-primary">{why.eyebrow}</p><h2 id="why-title" className="mt-4 font-heading text-4xl font-bold md:text-6xl">{why.title}</h2></div><p className="max-w-xl font-body text-lg leading-relaxed text-dark/70">{why.body}</p></div><dl className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{why.metrics.map(({ value, label, icon }) => <div key={label} className="relative overflow-hidden rounded-3xl bg-vibrant p-7"><Image src={metricIconPaths[icon]} alt="" width={64} height={64} aria-hidden="true" className="absolute right-6 top-4 object-contain" /><dd className="pr-16 font-heading text-4xl font-black text-primary">{value}</dd><dt className="mt-5 font-body text-base font-semibold text-dark/70">{label}</dt></div>)}</dl></div></section>
 
-                <section className="bg-primary px-4 py-20 text-white md:py-28" aria-labelledby="services-title"><div className="mx-auto w-full max-w-6xl"><p className="font-body text-xs font-black uppercase tracking-widest text-secondary">What the hubs provide</p><h2 id="services-title" className="mt-4 max-w-4xl font-heading text-4xl font-bold leading-tight md:text-6xl">Free essentials for people ready to learn, build and grow.</h2><div className="mt-14 grid gap-5 md:grid-cols-2">{services.map(({ icon: Icon, title, body }) => <article key={title} className="rounded-3xl border border-white/15 bg-white/10 p-7 md:p-9"><div className="flex items-center gap-4"><span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-secondary text-dark"><Icon className="h-6 w-6" aria-hidden="true" /></span><h3 className="font-heading text-2xl font-bold">{title}</h3></div><p className="mt-5 max-w-xl font-body leading-relaxed text-white/75">{body}</p></article>)}</div></div></section>
+                <section className="bg-primary px-4 py-20 text-white md:py-28" aria-labelledby="services-title"><div className="mx-auto w-full max-w-6xl"><p className="font-body text-xs font-black uppercase tracking-widest text-secondary">{services.eyebrow}</p><h2 id="services-title" className="mt-4 max-w-4xl font-heading text-4xl font-bold leading-tight md:text-6xl">{services.title}</h2><div className="mt-14 grid gap-5 md:grid-cols-2">{services.items.map(({ icon, title, body }) => { const Icon = serviceIconComponents[icon]; return <article key={title} className="rounded-3xl border border-white/15 bg-white/10 p-7 md:p-9"><div className="flex items-center gap-4"><span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-secondary text-dark"><Icon className="h-6 w-6" aria-hidden="true" /></span><h3 className="font-heading text-2xl font-bold">{title}</h3></div><p className="mt-5 max-w-xl font-body leading-relaxed text-white/75">{body}</p></article>; })}</div></div></section>
 
                 <section className="px-4 py-20 md:py-28" aria-labelledby="audience-title"><div className="mx-auto w-full max-w-6xl"><p className="font-body text-xs font-black uppercase tracking-widest text-primary">Built with the community</p><h2 id="audience-title" className="mt-4 max-w-xl font-heading text-4xl font-bold leading-tight md:text-6xl">One hub. Many ways to begin.</h2><div className="mt-14 grid gap-5 md:grid-cols-3">{audienceCardExamples.map((item, index) => <AudienceCard key={item.title} {...item} position={index + 1} />)}</div></div></section>
 
@@ -91,9 +83,9 @@ export default function AboutPage() {
                     </div>
                 </section>
 
-                <section className="px-4 py-20 md:py-28" aria-labelledby="growth-title"><div className="mx-auto w-full max-w-6xl"><p className="font-body text-xs font-black uppercase tracking-widest text-primary">How a hub grows</p><h2 id="growth-title" className="mt-4 max-w-4xl font-heading text-4xl font-bold leading-tight md:text-6xl">From a shared need to a community resource.</h2><ol className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{growthSteps.map((item) => <li key={item.title} className="rounded-3xl border border-dark/10 bg-vibrant p-7"><p className="font-heading text-sm font-black text-primary">{item.number}</p><h3 className="mt-7 font-heading text-2xl font-bold">{item.title}</h3><p className="mt-4 font-body leading-relaxed text-dark/70">{item.body}</p></li>)}</ol></div></section>
+                <section className="px-4 py-20 md:py-28" aria-labelledby="growth-title"><div className="mx-auto w-full max-w-6xl"><p className="font-body text-xs font-black uppercase tracking-widest text-primary">{growth.eyebrow}</p><h2 id="growth-title" className="mt-4 max-w-4xl font-heading text-4xl font-bold leading-tight md:text-6xl">{growth.title}</h2><ol className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{growth.steps.map((item, index) => <li key={item.title} className="rounded-3xl border border-dark/10 bg-vibrant p-7"><p className="font-heading text-sm font-black text-primary">{position(index)}</p><h3 className="mt-7 font-heading text-2xl font-bold">{item.title}</h3><p className="mt-4 font-body leading-relaxed text-dark/70">{item.body}</p></li>)}</ol></div></section>
 
-                <section className="px-4 py-20 md:py-28" aria-labelledby="education-title"><div className="mx-auto w-full max-w-6xl"><p className="font-body text-xs font-black uppercase tracking-widest text-primary">Learning at the center</p><h2 id="education-title" className="mt-4 max-w-5xl font-heading text-4xl font-bold leading-tight md:text-6xl">Infrastructure becomes opportunity through education.</h2><p className="mt-6 max-w-3xl font-body text-lg leading-relaxed text-dark/70">TAS pairs free access with practical learning so people can confidently use the tools, networks and opportunities available through each hub.</p><div className="mt-14 grid gap-5 md:grid-cols-3">{education.map((item) => <article key={item.title} className="rounded-3xl border border-dark/10 bg-vibrant p-7"><p className="font-heading text-sm font-black text-primary">{item.number}</p><h3 className="mt-8 font-heading text-2xl font-bold">{item.title}</h3><p className="mt-5 font-body leading-relaxed text-dark/70">{item.body}</p></article>)}</div></div></section>
+                <section className="px-4 py-20 md:py-28" aria-labelledby="education-title"><div className="mx-auto w-full max-w-6xl"><p className="font-body text-xs font-black uppercase tracking-widest text-primary">{education.eyebrow}</p><h2 id="education-title" className="mt-4 max-w-5xl font-heading text-4xl font-bold leading-tight md:text-6xl">{education.title}</h2><p className="mt-6 max-w-3xl font-body text-lg leading-relaxed text-dark/70">{education.body}</p><div className="mt-14 grid gap-5 md:grid-cols-3">{education.lessons.map((item, index) => <article key={item.title} className="rounded-3xl border border-dark/10 bg-vibrant p-7"><p className="font-heading text-sm font-black text-primary">{position(index)}</p><h3 className="mt-8 font-heading text-2xl font-bold">{item.title}</h3><p className="mt-5 font-body leading-relaxed text-dark/70">{item.body}</p></article>)}</div></div></section>
 
                 <section className="bg-vibrant px-4 py-20 md:py-28" aria-labelledby="current-title"><div className="mx-auto grid w-full max-w-6xl gap-12 lg:grid-cols-[1.15fr_1fr] lg:items-center"><div><p className="font-body text-xs font-black uppercase tracking-widest text-primary">Where we are now</p><h2 id="current-title" className="mt-4 max-w-xl font-heading text-4xl font-bold md:text-6xl">What we are doing now</h2><ul className="mt-8 grid gap-3 font-body text-lg leading-relaxed text-dark/70"><li>• Keep the active hub dependable for daily learning and work.</li><li>• Run practical workshops, onboarding and community learning sessions.</li><li>• Document participation, lessons and outcomes to improve future hubs.</li><li>• Prepare the next location with local partners and community stewards.</li></ul></div><div className="grid gap-5 sm:grid-cols-2"><article className="rounded-3xl bg-white p-8 shadow-sm"><p className="font-body text-xs font-black uppercase tracking-widest text-dark">Awka</p><h3 className="mt-5 font-heading text-3xl font-bold text-primary">Active hub</h3><p className="mt-8 font-body leading-relaxed">Power • Internet<br />Workspace • Programs</p></article><article className="rounded-3xl bg-white p-8 shadow-sm"><p className="font-body text-xs font-black uppercase tracking-widest text-dark">Enugu</p><h3 className="mt-5 font-heading text-3xl font-bold text-primary">Coming next</h3><p className="mt-8 font-body leading-relaxed">Site development<br />and partner readiness</p></article></div></div></section>
 
